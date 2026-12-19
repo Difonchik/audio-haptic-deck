@@ -3,38 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Audio Haptic Deck</title>
+<title>Audio Haptic Deck — звук в вибрацию на Android</title>
+<meta name="description" content="Audio Haptic Deck — Android-приложение: звук → вибрация на телефоне и геймпаде DualSense / DualShock 4. Захват экрана, файла и микрофона, DSP-пресеты, адаптивные курки, подсветка, OTA.">
 <style>
-  body { margin:0; font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:#141218; color:#e6e0e9; }
-  main { max-width:680px; margin:0 auto; padding:48px 20px; }
-  h1 { font-size:32px; margin:0 0 8px; }
-  p.lead { color:#cac4d0; margin:0 0 28px; }
-  ul { padding-left:20px; }
+  :root { color-scheme: dark; }
+  body { margin:0; font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:#141218; color:#e6e0e9; }
+  main { max-width:760px; margin:0 auto; padding:48px 20px 64px; }
+  header { text-align:center; }
+  header img { width:112px; height:112px; border-radius:24px; }
+  h1 { font-size:34px; margin:16px 0 4px; }
+  p.lead { color:#cac4d0; margin:0 0 24px; }
+  a.btn { display:inline-block; padding:14px 26px; border-radius:14px; background:#d0bcff; color:#1d1b20; text-decoration:none; font-weight:700; }
+  a.btn.ghost { background:transparent; color:#d0bcff; border:1px solid #49454f; margin-left:8px; }
+  h2 { margin:40px 0 12px; font-size:22px; }
+  ul { padding-left:20px; margin:0; }
   li { margin-bottom:6px; }
-  a.btn { display:inline-block; margin-top:24px; padding:12px 20px; border-radius:12px; background:#d0bcff; color:#1d1b20; text-decoration:none; font-weight:600; }
-  footer { margin-top:40px; color:#8b8792; font-size:14px; }
-  hr { border:0; border-top:1px solid #2b2930; margin:36px 0; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; }
+  .card { background:#1d1b20; border:1px solid #2b2930; border-radius:14px; padding:14px 16px; }
+  .card b { display:block; margin-bottom:4px; color:#e6e0e9; }
+  .card span { color:#cac4d0; font-size:14px; }
+  footer { margin-top:44px; padding-top:20px; border-top:1px solid #2b2930; color:#8b8792; font-size:14px; }
+  a { color:#d0bcff; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Audio Haptic Deck</h1>
-  <p class="lead">Звук → вибрация на телефоне и геймпаде.</p>
+  <header>
+    <img src="ic_logo.png" alt="Audio Haptic Deck">
+    <h1>Audio Haptic Deck</h1>
+    <p class="lead">Звук → вибрация на телефоне и геймпаде DualSense / DualShock 4</p>
+    <a class="btn" href="https://github.com/Difonchik/audio-haptic-deck/releases">Скачать APK</a>
+    <a class="btn ghost" href="https://github.com/Difonchik/audio-haptic-deck">GitHub</a>
+  </header>
 
+  <h2>Возможности</h2>
+  <div class="cards">
+    <div class="card"><b>Захват звука</b><span>Экран, медиатека, микрофон</span></div>
+    <div class="card"><b>DSP-пресеты</b><span>Музыка, Кино, Игра, Бас</span></div>
+    <div class="card"><b>Геймпад</b><span>Моторы, курки L2/R2, подсветка, Player LEDs</span></div>
+    <div class="card"><b>Бинды</b><span>Кнопки, тачпад-мышь, стики, гироскоп</span></div>
+    <div class="card"><b>OTA</b><span>Обновления из релизов с проверкой SHA-256</span></div>
+    <div class="card"><b>Лицензия MIT</b><span>Открытый исходный код</span></div>
+  </div>
+
+  <h2>Как это работает</h2>
+  <p>Приложение захватывает звук и прогоняет его через DSP-пайплайн: четыре полосы (Sub-Bass, Punch, Mid, High), огибающая с Attack/Release, детектор транзиентов и Gamma-кривая. Готовая огибающая идёт на вибромотор телефона, а по USB HID — на моторы, курки и подсветку DualSense или DualShock 4.</p>
+
+  <h2>Установка</h2>
   <ul>
-    <li>Захват звука: экран, файл, микрофон</li>
-    <li>DSP-пресеты: Музыка, Кино, Игра, Бас</li>
-    <li>DualSense / DualShock 4: моторы, курки L2/R2, подсветка и Player LEDs</li>
-    <li>OTA-обновления из релизов</li>
+    <li>Скачайте APK из <a href="https://github.com/Difonchik/audio-haptic-deck/releases">Releases</a>.</li>
+    <li>Выдайте разрешения: запись аудио, уведомления.</li>
+    <li>Для захвата экрана подтвердите MediaProjection; для биндов включите Accessibility.</li>
   </ul>
 
-  <a class="btn" href="https://github.com/Difonchik/audio-haptic-deck/releases">Скачать последнюю версию</a>
+  <h2>Требования</h2>
+  <ul>
+    <li>Android 7.0 (API 24)+, для захвата системного звука — Android 10+</li>
+    <li>USB OTG для DualSense / DualShock 4</li>
+  </ul>
 
-  <hr>
-
-  <p><strong>English.</strong> Android app that turns audio into haptics on the phone and on a gamepad (DualSense / DualShock 4): screen / file / mic capture, DSP presets, triggers, lightbar, OTA updates.</p>
-
-  <footer>MIT License · <a href="https://github.com/Difonchik/audio-haptic-deck" style="color:#cac4d0">GitHub</a></footer>
+  <footer>
+    <a href="https://github.com/Difonchik/audio-haptic-deck">Исходники и обратная связь на GitHub</a> · MIT License
+  </footer>
 </main>
 </body>
 </html>
