@@ -30,10 +30,6 @@ Android-приложение: захватывает звук (системы, �
 3. Для захвата экрана подтвердите окно MediaProjection.
 4. Для биндов включите службу Accessibility.
 
-```bash
-adb install -r audio-haptic-deck-1.0.0.apk
-```
-
 ## Требования
 
 - Android 7.0 (API 24)+; для захвата системного звука — Android 10 (API 29)+
