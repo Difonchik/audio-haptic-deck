@@ -1,60 +1,86 @@
-<div align="center">
-  <img src="docs/ic_logo.png" width="120" alt="Audio Haptic Deck">
-  <h1>Audio Haptic Deck</h1>
-  <p><b>Звук → в тактильную отдачу на телефоне и геймпаде (DualSense / DualShock 4)</b></p>
-  <p>
-    <a href="https://github.com/Difonchik/audio-haptic-deck/releases"></a>
-    <img src="https://img.shields.io/badge/Android-7.0%2B%20(API%2024%2B)-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android">
-    <img src="https://img.shields.io/badge/language-Java-007396?style=flat-square" alt="Java">
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License"></a>
-  </p>
-</div>
+# Audio Haptic Deck
 
-## Что это
+[![License: MIT](https://img.shields.io/badge/License-MIT-d0bcff.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Android%207.0%2B-3ddc84.svg)](https://developer.android.com/about/versions/nougat)
+[![Latest Release](https://img.shields.io/github/v/release/Difonchik/audio-haptic-deck?color=d0bcff)](https://github.com/Difonchik/audio-haptic-deck/releases)
+[![Downloads](https://img.shields.io/github/downloads/Difonchik/audio-haptic-deck/total?color=d0bcff)](https://github.com/Difonchik/audio-haptic-deck/releases)
 
-Android-приложение: захватывает звук (системы, файла, микрофона), обрабатывает его DSP и превращает в тактильную отдачу на вибромоторе телефона и на вибромоторах и актуаторах геймпада.
+**Звук → в тактильную отдачу на телефоне и геймпаде (DualSense / DualShock 4).**
 
-## Возможности
+Android-приложение, которое захватывает звук (систему, медиатеку, микрофон), обрабатывает его в DSP и превращает в тактильную отдачу на вибромоторе телефона и на актуаторах/вибромоторах геймпада по USB HID.
 
-- **Захват звука** — системный звук приложений, медиатека устройства, микрофон.
-- **DSP** — 4 полосы (Sub-Bass, Punch, Mid, High), огибающая с Attack/Release, детектор транзиентов, Gamma-кривая, пресеты: **Музыка, Кино, Игра, Бас**.
-- **Геймпад** — DualSense / DualShock 4 по USB HID: моторы, актуаторы, адаптивные курки L2/R2, RGB-подсветка, Player LEDs. DualSense USB Audio: 4 канала (динамик + вибро-катушки).
-- **Бинды** — ремаппинг кнопок, тачпад → мышь, стики и мёртвые зоны, гироскоп (Прицел / Рывок / Мышь).
-- **Тесты** — моторы, микрофон, динамик, курки, паттерны (`.ahap`, HapticAI JSON).
-- **OTA-обновления** — из Releases, с проверкой SHA-256.
-
-## Установка
-
-1. Скачайте APK из [Releases](https://github.com/Difonchik/audio-haptic-deck/releases).
-2. Установите и выдайте разрешения: запись аудио, уведомления.
-3. Для захвата экрана подтвердите окно MediaProjection.
-4. Для биндов включите службу Accessibility.
-
-## Требования
-
-- Android 7.0 (API 24)+; для захвата системного звука — Android 10 (API 29)+
-- USB OTG для DualSense / DualShock 4 (HID, курки, подсветка)
-
-## Лицензия
-
-MIT — подробнее в [LICENSE](LICENSE).
-
-Не аффилировано с Sony Interactive Entertainment. «DualSense», «DualShock» и «PlayStation» — товарные знаки их владельцев.
+🌐 **Страница проекта:** https://difonchik.github.io/audio-haptic-deck/
 
 ---
 
-## English
+## ✨ Возможности
 
-**Audio Haptic Deck** turns audio into haptics on an Android phone and on a DualSense / DualShock 4 gamepad.
+- **Захват звука** — система, медиатека, микрофон
+- **DSP-пресеты** — Музыка, Кино, Игра, Бас
+- **Геймпад** — моторы, актуаторы, курки L2/R2, подсветка, Player LEDs
+- **Бинды** — кнопки, тачпад-мышь, стики, гироскоп
+- **OTA-обновления** — из релизов GitHub с проверкой SHA-256
+- **MIT License** — открытый исходный код
 
-- **Capture** — system audio (`AudioPlaybackCapture`), media library, microphone
-- **DSP** — 4 bands, envelope with Attack/Release, transient detector, Gamma, presets: Music, Cinema, Game, Bass
-- **Gamepad** — USB HID: rumble, adaptive L2/R2 triggers, RGB lightbar, Player LEDs; 4-channel USB Audio haptics on DualSense
-- **Binds** — button remapping, touchpad → mouse, sticks and dead zones, gyro
-- **OTA** — updates from GitHub Releases with SHA-256 verification
+---
 
-**Install:** download the APK from [Releases](https://github.com/Difonchik/audio-haptic-deck/releases).
+## ⚙️ Как это работает
 
-**Requirements:** Android 7.0 (API 24)+, Android 10+ for system audio capture, USB OTG for the gamepad.
+Приложение захватывает звук и прогоняет его через DSP:
 
-**License:** MIT.
+1. **Четыре полосы** — Sub-Bass, Punch, Mid, High
+2. **Огибающая** с Attack/Release
+3. **Детектор транзиентов**
+4. **Gamma-кривая**
+
+Готовая огибающая идёт на вибромотор телефона, а по USB HID — на моторы, актуаторы, курки и подсветку DualSense или DualShock 4.
+
+---
+
+## 📥 Установка
+
+1. Скачайте APK из раздела [**Releases**](https://github.com/Difonchik/audio-haptic-deck/releases).
+2. Выдайте необходимые разрешения: **запись аудио**, **уведомления**.
+3. Подключите геймпад по USB OTG (для DualSense / DualShock 4).
+
+---
+
+## 📱 Требования
+
+- **Android 7.0 (API 24)+**
+- Для захвата **системного звука** — **Android 10+**
+- **USB OTG** для DualSense / DualShock 4
+
+---
+
+## 🔒 Приватность
+
+Приложение **не отправляет аудиоданные на серверы**. Весь DSP-анализ и формирование тактильной отдачи выполняются локально на устройстве. Сетевой доступ используется только для проверки обновлений из релизов GitHub.
+
+---
+
+## 🛠 Разработка
+
+Проект распространяется под лицензией **MIT**. Если хотите внести вклад:
+
+1. Сделайте **fork**
+2. Создайте ветку (`git checkout -b feature/my-feature`)
+3. Закоммитьте изменения (`git commit -m 'Add some feature'`)
+4. Отправьте в свой fork (`git push origin feature/my-feature`)
+5. Откройте **Pull Request**
+
+Нашли баг или есть идея — откройте [**Issue**](https://github.com/Difonchik/audio-haptic-deck/issues).
+
+---
+
+## 📄 Лицензия
+
+[MIT](LICENSE) © [Difonchik](https://github.com/Difonchik)
+
+---
+
+## 🔗 Ссылки
+
+- 🌐 **Страница проекта:** https://difonchik.github.io/audio-haptic-deck/
+- 📦 **Releases:** https://github.com/Difonchik/audio-haptic-deck/releases
+- 🐛 **Issues:** https://github.com/Difonchik/audio-haptic-deck/issues
