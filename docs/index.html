@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Audio Haptic Deck — звук в вибрацию на Android</title>
-<meta name="description" content="Audio Haptic Deck — Android-приложение: звук → вибрация на телефоне и геймпаде DualSense / DualShock 4. Захват экрана, файла и микрофона, DSP-пресеты, адаптивные курки, подсветка, OTA.">
+<title>Audio Haptic Deck — звук в тактильный отклик на Android</title>
+<meta name="description" content="Android-приложение: захватывает звук из (системы, файла, микрофона), обрабатывает его в DSP и превращает в тактильную отдачу на вибромоторе телефона и на актуаторах или вибромоторах геймпада.">
 <style>
   :root { color-scheme: dark; }
   body { margin:0; font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:#141218; color:#e6e0e9; }
@@ -31,29 +31,28 @@
   <header>
     <img src="ic_logo.png" alt="Audio Haptic Deck">
     <h1>Audio Haptic Deck</h1>
-    <p class="lead">Звук → вибрация на телефоне и геймпаде DualSense / DualShock 4</p>
+    <p class="lead">Звук → в тактильную отдачу на телефоне и геймпаде (DualSense / DualShock 4)</p>
     <a class="btn" href="https://github.com/Difonchik/audio-haptic-deck/releases">Скачать APK</a>
     <a class="btn ghost" href="https://github.com/Difonchik/audio-haptic-deck">GitHub</a>
   </header>
 
   <h2>Возможности</h2>
   <div class="cards">
-    <div class="card"><b>Захват звука</b><span>Экран, медиатека, микрофон</span></div>
+    <div class="card"><b>Захват звука</b><span>Система, медиатека, микрофон</span></div>
     <div class="card"><b>DSP-пресеты</b><span>Музыка, Кино, Игра, Бас</span></div>
-    <div class="card"><b>Геймпад</b><span>Моторы, курки L2/R2, подсветка, Player LEDs</span></div>
+    <div class="card"><b>Геймпад</b><span>Моторы, актуаторы, курки L2/R2, подсветка, Player LEDs</span></div>
     <div class="card"><b>Бинды</b><span>Кнопки, тачпад-мышь, стики, гироскоп</span></div>
     <div class="card"><b>OTA</b><span>Обновления из релизов с проверкой SHA-256</span></div>
     <div class="card"><b>Лицензия MIT</b><span>Открытый исходный код</span></div>
   </div>
 
   <h2>Как это работает</h2>
-  <p>Приложение захватывает звук и прогоняет его через DSP-пайплайн: четыре полосы (Sub-Bass, Punch, Mid, High), огибающая с Attack/Release, детектор транзиентов и Gamma-кривая. Готовая огибающая идёт на вибромотор телефона, а по USB HID — на моторы, курки и подсветку DualSense или DualShock 4.</p>
+  <p>Приложение захватывает звук и прогоняет его через DSP: четыре полосы (Sub-Bass, Punch, Mid, High), огибающая с Attack/Release, детектор транзиентов и Gamma-кривая. Готовая огибающая идёт на вибромотор телефона, а по USB HID — на моторы, актуаторы, курки и подсветку DualSense или DualShock 4.</p>
 
   <h2>Установка</h2>
   <ul>
     <li>Скачайте APK из <a href="https://github.com/Difonchik/audio-haptic-deck/releases">Releases</a>.</li>
-    <li>Выдайте разрешения: запись аудио, уведомления.</li>
-    <li>Для захвата экрана подтвердите MediaProjection; для биндов включите Accessibility.</li>
+    <li>Выдайте необходимые разрешения: запись аудио, уведомления.</li>
   </ul>
 
   <h2>Требования</h2>
