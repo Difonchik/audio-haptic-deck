@@ -1,9 +1,9 @@
 <div align="center">
   <img src="docs/ic_logo.png" width="120" alt="Audio Haptic Deck">
   <h1>Audio Haptic Deck</h1>
-  <p><b>Звук → вибрация на телефоне и геймпаде (DualSense / DualShock 4)</b></p>
+  <p><b>Звук → в тактильную отдачу на телефоне и геймпаде (DualSense / DualShock 4)</b></p>
   <p>
-    <a href="https://github.com/Difonchik/audio-haptic-deck/releases"><img src="https://img.shields.io/badge/version-1.0.0-D0BCFF?style=flat-square" alt="Version"></a>
+    <a href="https://github.com/Difonchik/audio-haptic-deck/releases"></a>
     <img src="https://img.shields.io/badge/Android-7.0%2B%20(API%2024%2B)-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android">
     <img src="https://img.shields.io/badge/language-Java-007396?style=flat-square" alt="Java">
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License"></a>
@@ -12,13 +12,13 @@
 
 ## Что это
 
-Android-приложение: захватывает звук (экран, файл, микрофон), обрабатывает его DSP-пайплайном и превращает в тактильную отдачу на вибромоторе телефона и на актуаторах геймпада.
+Android-приложение: захватывает звук (системы, файла, микрофона), обрабатывает его DSP и превращает в тактильную отдачу на вибромоторе телефона и на вибромоторах и актуаторах геймпада.
 
 ## Возможности
 
-- **Захват звука** — системный звук приложений (Android 10+, `AudioPlaybackCapture`), медиатека устройства, микрофон.
+- **Захват звука** — системный звук приложений, медиатека устройства, микрофон.
 - **DSP** — 4 полосы (Sub-Bass, Punch, Mid, High), огибающая с Attack/Release, детектор транзиентов, Gamma-кривая, пресеты: **Музыка, Кино, Игра, Бас**.
-- **Геймпад** — DualSense / DualShock 4 по USB HID: моторы, адаптивные курки L2/R2, RGB-подсветка, Player LEDs. DualSense USB Audio: 4 канала (динамик + вибро-катушки).
+- **Геймпад** — DualSense / DualShock 4 по USB HID: моторы, актуаторы, адаптивные курки L2/R2, RGB-подсветка, Player LEDs. DualSense USB Audio: 4 канала (динамик + вибро-катушки).
 - **Бинды** — ремаппинг кнопок, тачпад → мышь, стики и мёртвые зоны, гироскоп (Прицел / Рывок / Мышь).
 - **Тесты** — моторы, микрофон, динамик, курки, паттерны (`.ahap`, HapticAI JSON).
 - **OTA-обновления** — из Releases, с проверкой SHA-256.
@@ -39,14 +39,6 @@ adb install -r audio-haptic-deck-1.0.0.apk
 - Android 7.0 (API 24)+; для захвата системного звука — Android 10 (API 29)+
 - USB OTG для DualSense / DualShock 4 (HID, курки, подсветка)
 
-## Сборка
-
-```bash
-export ANDROID_HOME=~/android-sdk
-./build.sh
-# → build/sound-to-vibration.apk
-```
-
 ## Лицензия
 
 MIT — подробнее в [LICENSE](LICENSE).
@@ -65,7 +57,7 @@ MIT — подробнее в [LICENSE](LICENSE).
 - **Binds** — button remapping, touchpad → mouse, sticks and dead zones, gyro
 - **OTA** — updates from GitHub Releases with SHA-256 verification
 
-**Install:** download the APK from [Releases](https://github.com/Difonchik/audio-haptic-deck/releases) or `adb install -r audio-haptic-deck-1.0.0.apk`.
+**Install:** download the APK from [Releases](https://github.com/Difonchik/audio-haptic-deck/releases).
 
 **Requirements:** Android 7.0 (API 24)+, Android 10+ for system audio capture, USB OTG for the gamepad.
 
