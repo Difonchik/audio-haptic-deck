@@ -1,0 +1,4 @@
+Robolectric ChainAuditTest (Android 14): PASS
+CHAIN_OK prefs=pulse_mode:true dur=30 pause=50 pulseAmp=1.0 stepMs=20 vibratorMs=20 vibrating=true
+VIBRATE_PERMISSION_OK
+OK (1 test)

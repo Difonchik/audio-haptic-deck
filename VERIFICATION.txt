@@ -1,0 +1,35 @@
+Audio Haptic Deck 1.0.0 — verification
+=======================================
+Build: fresh clean build from the new repository sources
+Artifact: audio-haptic-deck-1.0.0.apk
+Size: 218419 bytes
+SHA-256: 0e45ac9abbaf81c0559cdbd7ed80ca60a45a8cb1044fb89eca5c407e770975f5
+
+APK manifest (aapt2 dump badging):
+- package: com.hapticai.soundtovibration
+- versionName: 1.0.0
+- versionCode: 100
+- minSdk: 24, targetSdk: 34
+- permissions include VIBRATE, INTERNET, REQUEST_INSTALL_PACKAGES, FOREGROUND_SERVICE
+
+Signature (apksigner verify):
+- v2 APK Signature Scheme: true
+- v3 APK Signature Scheme: true
+- signer cert SHA-256: 4d6e9848a40f46514aed30eda29b3fb75dff43411d87866849479378d54bcf54
+
+OTA:
+- BuildInfo.OTA_URL = https://raw.githubusercontent.com/Difonchik/audio-haptic-deck/releases/updates.json
+- updates.json versionName=1.0.0, versionCode=100, apkUrl=/audio-haptic-deck-1.0.0.apk
+- updates.json sha256 equals APK sha256
+- OTA button in MainActivity and AboutActivity uses OtaUpdater.checkAndUpdate (About button no longer fake)
+- URL and version strings confirmed inside classes.dex
+
+Tests:
+- ReleaseTest: PASSED 87 FAILED 0 (version/OTA/parser/URL/hash helpers)
+- LayoutAuditTest: PASS findings=0, 2706 views, 1563 TextViews
+- ChainAuditTest: PASS CHAIN_OK, VIBRATE_PERMISSION_OK
+- SHA-256 differs from prior 2.0.3 build; version reset to 1.0.0
+
+Not verified live: no adb/emulator or physical DualSense/DualShock 4 connected; actual HID exchange,
+on-device PackageInstaller prompt and external GitHub push were not tested. Local bare remote
+/workspace/home/git/audio-haptic-deck.git was recreated from scratch and receives only releases + v1.0.0.
