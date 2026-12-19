@@ -1,7 +1,7 @@
 {
   "versionName": "1.0.0",
   "versionCode": 100,
-  "apkUrl": "/audio-haptic-deck-1.0.0.apk",
+  "apkUrl": "https://github.com/Difonchik/audio-haptic-deck/releases/download/v1.0.0/audio-haptic-deck-1.0.0.apk",
   "sha256": "0e45ac9abbaf81c0559cdbd7ed80ca60a45a8cb1044fb89eca5c407e770975f5",
   "notes": "Чистый репозиторий и новый старт версии 1.0.0: полная пересборка Audio Haptic Deck, рабочая OTA-проверка в разделах «Главная» и «О приложении», HID DualSense/DualShock 4, аудио-вибрационный движок и темы"
 }
